@@ -553,8 +553,10 @@ def get_tcrpmhc_residue_pairs_to_save_v2(structure: Structure):
     residue_mask = close_to_peptide | (close_to_tcrs & close_to_mhc)
 
     # 7) Convert the chain data into an array of chain IDs for each residue
+    chain_names = list(sequence_per_chain.keys())
     chain_ids = np.repeat(
-        np.arange(4), [len(sequence_per_chain[ch]) for ch in ("A", "B", "C", "D")]
+        np.arange(len(chain_names)),
+        [len(sequence_per_chain[ch]) for ch in chain_names],
     )
 
     # 8) Create a boolean adjacency matrix for "residues within threshold"
